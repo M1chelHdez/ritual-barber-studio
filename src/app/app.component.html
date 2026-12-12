@@ -1,0 +1,174 @@
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="RITUAL Barber Club, inicio" (click)="closeMenu()">
+    <span class="brand-mark" aria-hidden="true">♛</span>
+    <span class="brand-name">RITUAL<small>BARBER CLUB</small></span>
+  </a>
+
+  <button class="menu-toggle" type="button" (click)="toggleMenu()"
+          [attr.aria-expanded]="menuOpen" aria-controls="main-navigation"
+          [attr.aria-label]="menuOpen ? 'Cerrar menú' : 'Abrir menú'">
+    <span></span><span></span>
+  </button>
+
+  <nav id="main-navigation" class="main-nav" [class.is-open]="menuOpen" aria-label="Navegación principal">
+    <a href="#inicio" (click)="closeMenu()">Inicio</a>
+    <a href="#servicios" (click)="closeMenu()">Servicios</a>
+    <a href="#galeria" (click)="closeMenu()">Galería</a>
+    <a href="#experiencia" (click)="closeMenu()">Experiencia</a>
+    <a href="#contacto" (click)="closeMenu()">Contacto</a>
+    <a class="button button-primary nav-cta" [href]="whatsappUrl()" target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">↗</span> Reserva tu corte
+    </a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero section-shell" id="inicio">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> BARBERÍA URBANA · ESTILO PROPIO</p>
+      <h1>MÁS QUE<br>UN CORTE<br><em>ES UN RITUAL.</em></h1>
+      <p class="hero-description">Estilo, actitud y buena compañía. Una barbería para quienes viven su propia historia.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" [href]="whatsappUrl()" target="_blank" rel="noopener noreferrer">Reserva en WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href="#servicios">Conoce los servicios</a>
+      </div>
+      <div class="hero-stats" aria-label="Características de la marca">
+        <div><span class="stat-icon">✂</span><p><strong>ESTILO</strong><small>Sin fórmulas</small></p></div>
+        <div><span class="stat-icon">★</span><p><strong>DETALLE</strong><small>En cada corte</small></p></div>
+        <div><span class="stat-icon">◉</span><p><strong>ACTITUD</strong><small>Tu propia historia</small></p></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="Galería de trabajos de RITUAL">
+      <img *ngFor="let image of heroImages; let i = index"
+           [src]="image.src" [alt]="image.alt"
+           [class.is-active]="i === activeHeroImage"
+           [attr.fetchpriority]="i === 0 ? 'high' : null"
+           [attr.aria-hidden]="i !== activeHeroImage"
+           loading="eager">
+      <div class="hero-sticker" aria-hidden="true"><span>GOOD HAIR</span><b>GOOD<br>MOOD</b></div>
+      <div class="hero-image-caption">
+        <span>{{ heroImages[activeHeroImage].caption }}</span><span>RITUAL®</span>
+      </div>
+      <div class="hero-carousel-controls" aria-label="Controles de la galería">
+        <button type="button" aria-label="Imagen anterior" (click)="previousHeroImage()">←</button>
+        <div class="hero-carousel-dots">
+          <button *ngFor="let image of heroImages; let i = index" type="button"
+                  [class.is-active]="i === activeHeroImage"
+                  [attr.aria-label]="'Mostrar imagen ' + (i + 1)"
+                  [attr.aria-pressed]="i === activeHeroImage"
+                  (click)="selectHeroImage(i)"></button>
+        </div>
+        <button type="button" aria-label="Imagen siguiente" (click)="nextHeroImage()">→</button>
+      </div>
+    </div>
+    <div class="paint-stroke" aria-hidden="true"></div>
+  </section>
+
+  <section class="services section-shell section-pad" id="servicios">
+    <div class="section-heading">
+      <div><p class="eyebrow"><span></span> ELIGE TU RITUAL</p><h2>NUESTROS <em>SERVICIOS</em></h2></div>
+      <p>Cortes modernos, cuidado de barba y experiencias pensadas para tu estilo.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card" *ngFor="let service of services">
+        <div class="service-image">
+          <img [src]="service.image" [alt]="'Ejemplo visual: ' + service.name" loading="lazy">
+          <span class="service-tag" *ngIf="service.tag">{{ service.tag }}</span>
+        </div>
+        <div class="service-info">
+          <div><h3>{{ service.name }}</h3><p>{{ service.description }}</p></div>
+          <div class="service-meta"><span>◷ Tiempo aprox. · {{ service.duration }}</span><strong>${{ service.price }}</strong></div>
+          <a [href]="whatsappUrl(service.name)" target="_blank" rel="noopener noreferrer" class="service-link">
+            Consultar servicio <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    </div>
+    <p class="demo-note">Precios ilustrativos para esta demostración; deberán confirmarse antes de publicar.</p>
+  </section>
+
+  <section class="experience" id="experiencia">
+    <div class="experience-photo">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85"
+           alt="Ambiente de una barbería contemporánea" loading="lazy">
+      <span class="photo-label">TU ESPACIO. TU ESTILO.</span>
+    </div>
+    <div class="experience-copy">
+      <p class="eyebrow"><span></span> MÁS QUE UNA SILLA</p>
+      <h2>LA EXPERIENCIA<br><em>ES UN ESTILO DE VIDA.</em></h2>
+      <p>Buena música, conversaciones reales y atención al detalle. RITUAL es un espacio para renovar tu estilo y salir sintiéndote tú mismo.</p>
+      <ul class="experience-points">
+        <li><span>✂</span><div><strong>Profesionales con estilo</strong><small>Atención al detalle.</small></div></li>
+        <li><span>♬</span><div><strong>Ambiente urbano</strong><small>Buena música y buena vibra.</small></div></li>
+        <li><span>◇</span><div><strong>Tu identidad primero</strong><small>Un estilo que habla por ti.</small></div></li>
+      </ul>
+      <a class="text-link" href="#galeria">Descubre el estilo RITUAL <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="gallery-section section-shell section-pad" id="galeria">
+    <div class="section-heading">
+      <div><p class="eyebrow"><span></span> INSPIRACIÓN</p><h2>GALERÍA <em>DE ESTILOS</em></h2></div>
+      <p>Cortes, degradados y detalles que hablan por sí solos.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure *ngFor="let item of gallery" [class]="item.className">
+        <img [src]="item.src" [alt]="item.alt" loading="lazy">
+        <figcaption>RITUAL / STYLE</figcaption>
+      </figure>
+    </div>
+    <p class="demo-note">Galería de referencia. Las imágenes finales se seleccionarán según su licencia y adecuación al diseño.</p>
+  </section>
+
+  <section class="contact-section" id="contacto">
+    <div class="contact-intro">
+      <p class="eyebrow"><span></span> TU SIGUIENTE CORTE</p>
+      <h2>¿LISTO PARA<br><em>EL CAMBIO?</em></h2>
+      <p>Escríbenos para consultar disponibilidad y encontrar el horario que mejor te funcione.</p>
+      <a class="button button-primary" [href]="whatsappUrl()" target="_blank" rel="noopener noreferrer">Reserva por WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="contact-details">
+      <div class="contact-item location-item">
+        <span class="contact-icon" aria-hidden="true">⌖</span>
+        <div class="location-copy">
+          <strong>UBICACIÓN</strong>
+          <p *ngIf="businessAddress; else locationPending">{{ businessAddress }}</p>
+          <ng-template #locationPending><p>Ubicación por definir<br><small>La dirección se agregará cuando esté confirmada.</small></p></ng-template>
+          <a *ngIf="googleMapsUrl" class="map-link" [href]="googleMapsUrl" target="_blank" rel="noopener noreferrer">Ver en Google Maps <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="location-map" *ngIf="businessAddress; else locationMapPending">
+        <iframe
+          [src]="googleMapsEmbedUrl"
+          title="Mapa de ubicación de RITUAL Barber Club"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <ng-template #locationMapPending>
+        <div class="location-card location-card-pending">
+          <span class="map-pin" aria-hidden="true">⌖</span>
+          <span class="location-card-label">UBICACIÓN POR CONFIRMAR</span>
+        </div>
+      </ng-template>
+      <div class="contact-item"><span class="contact-icon">◷</span><div><strong>HORARIOS</strong><p>Lun – Vie · 10:00 – 20:00<br>Sáb · 10:00 – 18:00</p></div></div>
+      <div class="contact-item"><span class="contact-icon">↗</span><div><strong>CONTACTO</strong><p>Consulta por WhatsApp<br><small>Enlace de demostración</small></p></div></div>
+      <p class="demo-note">Marca ficticia. La dirección y los horarios son ilustrativos.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="brand" href="#inicio" aria-label="RITUAL Barber Club, volver al inicio">
+    <span class="brand-mark" aria-hidden="true">♛</span>
+    <span class="brand-name">RITUAL<small>BARBER CLUB</small></span>
+  </a>
+  <p>Más que un corte, es un ritual.</p>
+  <nav aria-label="Navegación del pie de página">
+    <a href="#servicios">Servicios</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
+  </nav>
+  <small>© {{ year }} RITUAL Barber Club · Proyecto demostrativo de portafolio.</small>
+</footer>
+
+<app-ritual-chatbot></app-ritual-chatbot>

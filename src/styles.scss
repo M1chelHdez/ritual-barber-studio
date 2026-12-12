@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap');
+:root { color-scheme: dark; scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; font-family: Inter, Arial, sans-serif; background: #171717; color: #fff; }
+img { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; }
+::selection { background: #ff5a36; color: #171717; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -1,0 +1,36 @@
+<button class="ritual-chat-launcher" type="button" (click)="toggle()" [attr.aria-expanded]="isOpen" aria-controls="ritual-chat-panel" [attr.aria-label]="isOpen ? 'Cerrar RITUAL Assistant' : 'Abrir RITUAL Assistant'">
+  <span class="launcher-icon" aria-hidden="true">{{ isOpen ? '×' : '✦' }}</span>
+  <span class="launcher-label">{{ isOpen ? 'Cerrar chat' : '¿Te ayudamos?' }}</span>
+</button>
+
+<section id="ritual-chat-panel" class="ritual-chat-panel" *ngIf="isOpen" role="dialog" aria-label="Chat con RITUAL Assistant">
+  <header class="ritual-chat-header">
+    <div class="assistant-avatar" aria-hidden="true">♛</div>
+    <div class="assistant-heading"><strong>RITUAL Assistant</strong><span><i></i> Asistente de barbería</span></div>
+    <button class="chat-close" type="button" (click)="toggle()" aria-label="Cerrar chat">×</button>
+  </header>
+
+  <div class="ritual-chat-body" aria-live="polite" aria-relevant="additions">
+    <div class="chat-day-label">CONVERSACIÓN</div>
+    <article class="chat-message" *ngFor="let message of messages" [class.from-user]="message.author === 'user'">
+      <span class="message-avatar" *ngIf="message.author === 'assistant'" aria-hidden="true">♛</span>
+      <div class="message-content">
+        <p>{{ message.text }}</p>
+        <a *ngIf="message.actionUrl" class="chat-booking-link" [href]="message.actionUrl" target="_blank" rel="noopener noreferrer">
+          {{ message.actionLabel }} ↗
+        </a>
+        <time>{{ message.time }}</time>
+      </div>
+    </article>
+    <div class="chat-quick-replies" *ngIf="messages.length === 1">
+      <button type="button" *ngFor="let reply of quickReplies" (click)="send(reply)">{{ reply }}</button>
+    </div>
+  </div>
+
+  <form class="ritual-chat-form" (submit)="$event.preventDefault(); send()">
+    <label class="visually-hidden" for="ritual-chat-input">Escribe tu pregunta</label>
+    <input id="ritual-chat-input" name="message" type="text" [value]="inputText" (input)="inputText = $any($event.target).value" placeholder="Escribe tu pregunta..." autocomplete="off" maxlength="400">
+    <button type="submit" [disabled]="!inputText.trim()" aria-label="Enviar mensaje">➤</button>
+  </form>
+  <footer class="ritual-chat-footer"><span>RITUAL BARBER CLUB</span><a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp ↗</a></footer>
+</section>
